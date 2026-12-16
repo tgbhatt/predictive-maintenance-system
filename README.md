@@ -4,6 +4,11 @@ A battery-powered bench rig that detects machine faults **live**. An ESP32 reads
 
 Built for Pinnacle 5 (Semester 5, B.Tech CSE AI & ML, ATLAS SkillTech University, Mumbai) by **Tanushree Bhatt** and **Bhavya Patel**.
 
+<p align="center">
+  <img src="docs/images/team_expo.jpg" width="720" alt="Tanushree Bhatt and Bhavya Patel with the rig and poster at the Pinnacle 5 project expo, 26 November 2026">
+  <br><em>Live demo at the Pinnacle 5 project expo, 26 November 2026</em>
+</p>
+
 📄 [Project poster (PDF)](docs/Project39_Poster_A2.pdf)
 
 ---
@@ -28,9 +33,32 @@ Built for Pinnacle 5 (Semester 5, B.Tech CSE AI & ML, ATLAS SkillTech University
 | Overload | 22 Ω switched across the motor | current 0.125 → 0.175 A (**+40 %**) | current > normal × 1.25 |
 | Voltage sag | 5 Ω switched into the supply line | battery − motor voltage gap 0.1 → 0.55 V (**5.5×**) | gap > normal + 0.25 V |
 | Imbalance | clip-on weight on the motor shaft | vibration RMS clearly above 1.5 × normal | median of 3 readings > normal × 1.5 |
-| Overheating | heater on, under a ceramic cover | 29 → 35 °C in about 5 min | temperature ≥ 35–36 °C |
+| Overheating | heater on, under a ceramic cover | 29 → 35 °C in about 5 min | temperature ≥ 35 °C |
 
 A fault is raised after **2 readings in a row** and cleared after **3**, so a single noisy reading never trips an alarm. Limits are relative to a **"Calibrate normal"** baseline taken at the rig's normal operating point, because battery charge and motor speed shift what "normal" looks like.
+
+## The rig
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/rig_top.jpg" alt="Top-down view of the full rig on its plywood base"></td>
+    <td width="50%"><img src="docs/images/rig_running.gif" alt="The rig running: ESP32 and sensor LEDs blinking while the motor speed knob is turned"></td>
+  </tr>
+  <tr>
+    <td><em>The full rig: the heater circuit (battery B and the tile) at the top, the ESP32 and sensors in the middle, and the machine circuit (battery A, motor, fault switches and resistors) at the bottom.</em></td>
+    <td><em>Running: the ESP32's LED blinks once per reading while the motor speed knob is turned.</em></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/heater.jpg" alt="Nichrome heater coil on a ceramic tile with the DS18B20 temperature probe"></td>
+    <td><img src="docs/images/esp32_breadboard.jpg" alt="ESP32 and breadboard with the INA219 and MPU6050 sensors"></td>
+  </tr>
+  <tr>
+    <td><em>The heater: a nichrome coil on a ceramic tile, with the DS18B20 probe inside the arch (a bowl goes on top during tests).</em></td>
+    <td><em>ESP32, breadboard, INA219 current/voltage sensor and MPU6050 vibration sensor.</em></td>
+  </tr>
+</table>
+
+Full wiring and pin map: [docs/HARDWARE.md](docs/HARDWARE.md)
 
 ## Repository layout
 
@@ -41,6 +69,7 @@ A fault is raised after **2 readings in a row** and cleared after **3**, so a si
 | `ml/` | Python ML pipeline: rig simulator, training, evaluation, threshold baseline, live monitor (see below) |
 | `docs/RESULTS.md` | ML results on data simulated from the measured rig behaviour, with figures |
 | `docs/HARDWARE.md` | Parts list, ESP32 pin map, wiring of both battery circuits |
+| `docs/images/` | Photos of the rig and the expo, and a short clip of the rig running |
 | `docs/Project39_Poster_A2.pdf` | Project poster (A2) |
 
 ## Running it
